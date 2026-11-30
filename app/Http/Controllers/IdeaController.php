@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Idea;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class IdeaController extends Controller
 {
@@ -38,6 +39,7 @@ class IdeaController extends Controller
         Idea::create([
             'description' => request('description'),
             'state' => 'pending',
+            'user_id' => Auth::id()
         ]);
 
         return redirect('/');
