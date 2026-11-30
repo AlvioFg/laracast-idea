@@ -12,7 +12,7 @@
             <input type="password" class="input" name="password" placeholder="Password" required />
             <x-error name="password" />
 
-            <button class="btn btn-neutral mt-4">Register</button>
+            <button class="btn btn-neutral mt-4">Login</button>
         </fieldset>
     </form>
 </x-layout>
