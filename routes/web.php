@@ -12,6 +12,8 @@ Route::middleware('auth')->group(function () {
     Route::get('ideas/{idea}/edit', [IdeaController::class, 'edit']);
     Route::patch('/ideas/{idea}', [IdeaController::class, 'update']);
     Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy']);
+
+    Route::delete('/logout', [\App\Http\Controllers\AuthController::class, 'logout']);
 });
 
 Route::middleware('guest')->group(function () {
@@ -19,6 +21,5 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [\App\Http\Controllers\AuthController::class, 'store']);
     Route::get('/login', [\App\Http\Controllers\AuthController::class, 'login'])->name('login');
     Route::post('/login', [\App\Http\Controllers\AuthController::class, 'authenticate']);
-    Route::delete('/logout', [\App\Http\Controllers\AuthController::class, 'logout']);
 
 });
