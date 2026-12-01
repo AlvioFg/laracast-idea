@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Idea;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,9 +14,7 @@ class IdeaController extends Controller
      */
     public function index()
     {
-        $ideas = Idea::query()->where([
-            'user_id' => Auth::id(),
-        ])->get();
+        $ideas = Idea::where('user_id', Auth::id())->latest()->get();
 
         return view('ideas.ideas', [
             'ideas' => $ideas,
@@ -38,10 +37,9 @@ class IdeaController extends Controller
         $request->validate([
             'description' => ['required', 'min:3'],
         ]);
-        Idea::create([
+        Auth::user()->ideas()->create([
             'description' => request('description'),
             'state' => 'pending',
-            'user_id' => Auth::id()
         ]);
 
         return redirect('/');

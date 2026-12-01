@@ -23,3 +23,8 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [\App\Http\Controllers\AuthController::class, 'authenticate']);
 
 });
+
+Route::get('/admin',function(){
+    Gate::authorize('isAdmin');
+    return 'private only admin area';
+});

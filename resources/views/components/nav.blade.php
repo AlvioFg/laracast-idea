@@ -24,6 +24,9 @@
         <ul class="menu menu-horizontal px-1">
             <li><a href="/">Home</a></li>
             <li><a href="/ideas/create">New Idea</a></li>
+            @can('isAdmin')
+            <li><a href="/admin">Admin</a></li>
+            @endcan
         </ul>
     </div>
     <div class="navbar-end ">
