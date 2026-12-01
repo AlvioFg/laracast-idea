@@ -23,11 +23,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('isAdmin', function (User $user) {
-            if($user){
-                return Response::Allow();
-            }
-            return Response::denyAsNotFound();
-        });
+        //
     }
 }
