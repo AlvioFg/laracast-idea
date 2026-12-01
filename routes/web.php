@@ -25,6 +25,5 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::get('/admin',function(){
-    Gate::authorize('isAdmin');
-    return 'private only admin area';
-});
+    return 'admin aja ';
+})->can('isAdmin');
